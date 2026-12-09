@@ -193,6 +193,7 @@ const AUDIO_CONFIG = {
   versionFolders: {
     rvr1909: 'rvr1909',
     Spanish1960Bible: 'rvr1960',
+    SpanishRVR1960Bible: 'rvr1960',
     SpanishNVIBible: 'nvi',
     nvi: 'nvi',
     SpanishTLABible: 'tla',
@@ -649,6 +650,7 @@ async function loadVersion(versionKey) {
       if (!res.ok) throw new Error(`Fallo de red al pedir ${versionKey}`);
       STATE.bible = parseBebliaXML(await res.text(), versionKey);
       STATE.bible.books.forEach(b => { if (b.number >= 1 && b.number <= 66) b.name = BOOK_NAMES_ES[b.number - 1]; });
+      STATE.bible.translation = versionLabel(versionKey);
       await cacheVersion(versionKey, STATE.bible);
     }
     STATE.currentVersion = versionKey;
@@ -708,6 +710,8 @@ function renderVerses(book, chapter) {
   try {
     if (!DOM.versesContainer) return;
     stopAudio();
+    STATE.selectedVerses.clear();
+    if (DOM.verseFloatingBar) DOM.verseFloatingBar.classList.add('hidden');
     const versesHtml = chapter.verses.map(v => {
       const isHighlighted = STATE.highlights[`${book.number}-${chapter.number}-${v.number}`];
       return `
@@ -862,6 +866,405 @@ async function renderBookmarksModal() {
   DOM.bookmarksList.innerHTML = html || '<div class="text-center text-slate-400 py-12 text-sm">No hay versículos resaltados o marcados.</div>';
 }
 
+function versionLabel(key) {
+  const opt = DOM.selectVersion && DOM.selectVersion.querySelector('option[value="' + key + '"]');
+  return (opt && opt.textContent.trim()) || key;
+}
+
+function foldText(value) {
+  return (value || '').toString().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\./g, '').replace(/\s+/g, ' ').trim();
+}
+
+const BOOK_ABBR = {
+  1: 'gn,gen,genesis',
+  2: 'ex,exo,exodo',
+  3: 'lv,lev,levitico',
+  4: 'nm,num,numeros',
+  5: 'dt,deut,deuteronomio',
+  6: 'jos,josue',
+  7: 'jue,jueces,jc',
+  8: 'rt,rut',
+  9: '1 sa,1 sam,1 samuel,1sa,1sam',
+  10: '2 sa,2 sam,2 samuel,2sa,2sam',
+  11: '1 re,1 r,1 reyes,1re,1r',
+  12: '2 re,2 r,2 reyes,2re,2r',
+  13: '1 cr,1 cronicas,1cr',
+  14: '2 cr,2 cronicas,2cr',
+  15: 'esd,esdras',
+  16: 'neh,nehemias',
+  17: 'est,ester',
+  18: 'job',
+  19: 'sal,sl,ps,salmo,salmos',
+  20: 'pr,pro,prov,proverbios',
+  21: 'ecl,ec,eclesiastes',
+  22: 'cnt,cant,cantares',
+  23: 'is,isaias',
+  24: 'jer,jeremias',
+  25: 'lam,lamentaciones',
+  26: 'ez,ezequiel',
+  27: 'dn,dan,daniel',
+  28: 'os,oseas',
+  29: 'jl,joel',
+  30: 'am,amos',
+  31: 'abd,abdias',
+  32: 'jon,jonas',
+  33: 'miq,miqueas',
+  34: 'nah,nahum',
+  35: 'hab,habacuc',
+  36: 'sof,sofonias',
+  37: 'hag,hageo',
+  38: 'zac,zacarias',
+  39: 'mal,malaquias',
+  40: 'mt,mateo',
+  41: 'mr,mc,marcos',
+  42: 'lc,lucas',
+  43: 'jn,juan',
+  44: 'hch,hech,hechos',
+  45: 'ro,rom,romanos',
+  46: '1 co,1 cor,1 corintios,1co,1cor',
+  47: '2 co,2 cor,2 corintios,2co,2cor',
+  48: 'gal,galatas',
+  49: 'ef,efesios',
+  50: 'fil,filipenses',
+  51: 'col,colosenses',
+  52: '1 ts,1 tes,1 tesalonicenses,1ts,1tes',
+  53: '2 ts,2 tes,2 tesalonicenses,2ts,2tes',
+  54: '1 ti,1 tim,1 timoteo,1ti,1tim',
+  55: '2 ti,2 tim,2 timoteo,2ti,2tim',
+  56: 'tit,tito',
+  57: 'flm,filemon',
+  58: 'heb,hebreos',
+  59: 'stg,sant,santiago',
+  60: '1 pe,1 ped,1 pedro,1pe,1ped',
+  61: '2 pe,2 ped,2 pedro,2pe,2ped',
+  62: '1 jn,1 juan,1jn',
+  63: '2 jn,2 juan,2jn',
+  64: '3 jn,3 juan,3jn',
+  65: 'jud,judas',
+  66: 'ap,apoc,apocalipsis'
+};
+
+let bookAliasMap = null;
+function getBookAliasMap() {
+  if (bookAliasMap) return bookAliasMap;
+  const map = new Map();
+  const add = (alias, num) => {
+    const key = foldText(alias).replace(/\s+/g, ' ').trim();
+    if (!key || map.has(key)) return;
+    map.set(key, num);
+    const tight = key.replace(/\s+/g, '');
+    if (tight && !map.has(tight)) map.set(tight, num);
+  };
+  BOOK_NAMES_ES.forEach((name, index) => add(name, index + 1));
+  Object.keys(BOOK_ABBR).forEach((num) => {
+    BOOK_ABBR[num].split(',').forEach((alias) => add(alias, Number(num)));
+  });
+  bookAliasMap = map;
+  return map;
+}
+
+function parseReference(raw) {
+  const q = foldText(raw);
+  if (!q) return null;
+  let match = q.match(/^(.+?)[\s]*(\d+)\s*:\s*(\d+)(?:\s*-\s*(\d+))?$/);
+  let verse = null;
+  let verseEnd = null;
+  let chapter = null;
+  let bookKey = '';
+  if (match) {
+    bookKey = match[1].trim();
+    chapter = parseInt(match[2], 10);
+    verse = parseInt(match[3], 10);
+    verseEnd = match[4] ? parseInt(match[4], 10) : verse;
+  } else {
+    match = q.match(/^(.+?)\s+(\d+)$/);
+    if (!match) return null;
+    bookKey = match[1].trim();
+    chapter = parseInt(match[2], 10);
+  }
+  const book = getBookAliasMap().get(bookKey) || getBookAliasMap().get(bookKey.replace(/\s+/g, ''));
+  if (!book || !chapter) return null;
+  const info = STATE.bible && STATE.bible.books && STATE.bible.books.find((item) => item.number === book);
+  if (info && chapter > (info.chapters || []).length) return null;
+  if (verse && verseEnd && verseEnd < verse) {
+    const swap = verse;
+    verse = verseEnd;
+    verseEnd = swap;
+  }
+  return { book, chapter, verse, verseEnd };
+}
+
+let searchIndex = null;
+let searchIndexPromise = null;
+let searchToken = 0;
+let searchScope = 'all';
+
+function loadSearchIndex() {
+  if (searchIndex) return Promise.resolve(searchIndex);
+  if (!searchIndexPromise) {
+    searchIndexPromise = fetch('data/rvr1909/search.txt')
+      .then((response) => {
+        if (!response.ok) throw new Error('No se pudo cargar el índice de búsqueda');
+        return response.text();
+      })
+      .then((text) => {
+        const verses = [];
+        const lines = text.split('\n');
+        for (let i = 0; i < lines.length; i++) {
+          const line = lines[i];
+          if (!line) continue;
+          const p1 = line.indexOf('\t');
+          const p2 = line.indexOf('\t', p1 + 1);
+          const p3 = line.indexOf('\t', p2 + 1);
+          if (p1 < 0 || p2 < 0 || p3 < 0) continue;
+          const body = line.slice(p3 + 1);
+          verses.push({
+            b: parseInt(line.slice(0, p1), 10),
+            c: parseInt(line.slice(p1 + 1, p2), 10),
+            v: parseInt(line.slice(p2 + 1, p3), 10),
+            t: body,
+            n: foldText(body)
+          });
+        }
+        searchIndex = verses;
+        return verses;
+      })
+      .catch((err) => {
+        searchIndexPromise = null;
+        throw err;
+      });
+  }
+  return searchIndexPromise;
+}
+
+function searchMessage(text) {
+  if (!DOM.searchResults) return;
+  DOM.searchResults.innerHTML = '<div class="text-center text-slate-400 py-12 text-sm">' + text + '</div>';
+}
+
+function highlightMatch(text, foldedQuery) {
+  const folded = foldText(text);
+  const at = folded.indexOf(foldedQuery);
+  if (at < 0 || folded.length !== text.length) return escapeHtml(text);
+  return escapeHtml(text.slice(0, at)) + '<mark>' + escapeHtml(text.slice(at, at + foldedQuery.length)) + '</mark>' + escapeHtml(text.slice(at + foldedQuery.length));
+}
+
+function resultButton(bookNumber, chapterNumber, verseNumber, reference, bodyHtml) {
+  const ref = bookNumber + '-' + chapterNumber + (verseNumber ? '-' + verseNumber : '');
+  return '<button type="button" class="search-hit" data-ref="' + ref + '"><div class="search-hit-ref">' + escapeHtml(reference) + '</div>' + (bodyHtml ? '<div class="search-hit-text">' + bodyHtml + '</div>' : '') + '</button>';
+}
+
+async function renderReferenceResults(ref, token) {
+  const book = STATE.bible && STATE.bible.books.find((item) => item.number === ref.book);
+  const bookName = (book && book.name) || BOOK_NAMES_ES[ref.book - 1] || ('Libro ' + ref.book);
+  const label = bookName + ' ' + ref.chapter + (ref.verse ? ':' + ref.verse + (ref.verseEnd && ref.verseEnd !== ref.verse ? '-' + ref.verseEnd : '') : '');
+  searchMessage('Abriendo ' + escapeHtml(label) + '…');
+  try {
+    const chapter = book ? await ensureChapterLoaded(book, ref.chapter) : null;
+    if (token !== searchToken) return;
+    if (!chapter || !chapter.verses) {
+      searchMessage('No se encontró ' + escapeHtml(label) + '.');
+      return;
+    }
+    let verses = chapter.verses;
+    if (ref.verse) {
+      const end = ref.verseEnd || ref.verse;
+      verses = chapter.verses.filter((verse) => verse.number >= ref.verse && verse.number <= end);
+    } else {
+      verses = chapter.verses.slice(0, 1);
+    }
+    if (!verses.length) {
+      searchMessage('No se encontró ' + escapeHtml(label) + '.');
+      return;
+    }
+    const shown = verses.slice(0, 12);
+    DOM.searchResults.innerHTML = shown.map((verse) => {
+      const reference = bookName + ' ' + ref.chapter + ':' + verse.number;
+      return resultButton(ref.book, ref.chapter, verse.number, reference, escapeHtml(verse.text));
+    }).join('');
+  } catch (err) {
+    if (token !== searchToken) return;
+    searchMessage('No se pudo abrir ' + escapeHtml(label) + '.');
+  }
+}
+
+function containsQuery(haystack, needle) {
+  if (!needle) return false;
+  if (needle.indexOf(' ') !== -1) return haystack.indexOf(needle) !== -1;
+  const isLetter = (ch) => !!ch && ch >= 'a' && ch <= 'z' || !!ch && ch >= '0' && ch <= '9';
+  let from = 0;
+  while (from <= haystack.length) {
+    const at = haystack.indexOf(needle, from);
+    if (at < 0) return false;
+    const before = at > 0 ? haystack.charAt(at - 1) : '';
+    const after = haystack.charAt(at + needle.length);
+    if (!isLetter(before) && !isLetter(after)) return true;
+    from = at + 1;
+  }
+  return false;
+}
+
+function renderWordResults(index, query) {
+  const folded = foldText(query);
+  const hits = [];
+  for (let i = 0; i < index.length; i++) {
+    const verse = index[i];
+    if (searchScope === 'ot' && verse.b > 39) continue;
+    if (searchScope === 'nt' && verse.b < 40) continue;
+    if (containsQuery(verse.n, folded)) hits.push(verse);
+  }
+  if (!hits.length) {
+    searchMessage('Ningún versículo de Reina-Valera 1909 contiene esa búsqueda.');
+    return;
+  }
+  const shown = hits.slice(0, 40);
+  const note = hits.length > shown.length
+    ? '<p class="text-center text-slate-400 text-xs">Mostrando ' + shown.length + ' de ' + hits.length + ' versículos.</p>'
+    : '';
+  DOM.searchResults.innerHTML = note + shown.map((verse) => {
+    const name = BOOK_NAMES_ES[verse.b - 1] || ('Libro ' + verse.b);
+    return resultButton(verse.b, verse.c, verse.v, name + ' ' + verse.c + ':' + verse.v, highlightMatch(verse.t, folded));
+  }).join('');
+}
+
+async function runSearch() {
+  const token = ++searchToken;
+  const query = DOM.searchInput ? DOM.searchInput.value.trim() : '';
+  if (!query) {
+    searchMessage('Escribe una cita, como Juan 3:16, o al menos 3 letras.');
+    return;
+  }
+  const ref = parseReference(query);
+  if (ref) {
+    await renderReferenceResults(ref, token);
+    return;
+  }
+  if (foldText(query).length < 3) {
+    searchMessage('Escribe al menos 3 letras, o una cita como Juan 3:16.');
+    return;
+  }
+  searchMessage('Buscando en Reina-Valera 1909…');
+  try {
+    const index = await loadSearchIndex();
+    if (token !== searchToken) return;
+    renderWordResults(index, query);
+  } catch (err) {
+    if (token !== searchToken) return;
+    searchMessage('No se pudo cargar el índice de búsqueda.');
+  }
+}
+
+function scheduleSearch() {
+  window.clearTimeout(scheduleSearch.timer);
+  scheduleSearch.timer = window.setTimeout(runSearch, 180);
+}
+
+async function openReference(bookNumber, chapterNumber, verseNumber) {
+  if (!STATE.bible) return;
+  const book = STATE.bible.books.find((item) => item.number === bookNumber);
+  if (!book) return;
+  STATE.currentBook = book;
+  renderChapters(book);
+  await openChapter(chapterNumber);
+  if (DOM.modalSearch) DOM.modalSearch.classList.add('hidden');
+  if (!verseNumber) return;
+  const el = document.querySelector('#verses-content .verse[data-verse="' + verseNumber + '"]');
+  if (!el) return;
+  document.querySelectorAll('.verse.verse-target').forEach((node) => node.classList.remove('verse-target'));
+  el.classList.add('verse-target');
+  el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function selectedRecords() {
+  if (!STATE.currentBook || !STATE.currentChapter || !STATE.currentChapter.verses) return [];
+  const book = STATE.currentBook;
+  const chapter = STATE.currentChapter;
+  return [...STATE.selectedVerses].map((key) => {
+    const parts = key.split('-');
+    if (parseInt(parts[0], 10) !== book.number || parseInt(parts[1], 10) !== chapter.number) return null;
+    const verseNumber = parseInt(parts[2], 10);
+    const verse = chapter.verses.find((item) => item.number === verseNumber);
+    if (!verse) return null;
+    return {
+      key,
+      verseNumber,
+      reference: book.name + ' ' + chapter.number + ':' + verseNumber,
+      text: verse.text
+    };
+  }).filter(Boolean).sort((a, b) => a.verseNumber - b.verseNumber);
+}
+
+function selectedPlainText(records) {
+  return records.map((item) => item.reference + ' — ' + item.text).join('\n');
+}
+
+function legacyCopy(text) {
+  const area = document.createElement('textarea');
+  area.value = text;
+  area.setAttribute('readonly', '');
+  area.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;padding:0;border:0;font-size:16px;opacity:0;';
+  document.body.appendChild(area);
+  area.focus();
+  area.select();
+  try { area.setSelectionRange(0, text.length); } catch (err) { /* iOS viejo */ }
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+  document.body.removeChild(area);
+  return ok;
+}
+
+function copyText(text) {
+  const legacyOk = legacyCopy(text);
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    return navigator.clipboard.writeText(text).then(() => true).catch(() => legacyOk);
+  }
+  return Promise.resolve(legacyOk);
+}
+
+function flashAction(button, message) {
+  if (!button) return;
+  const textNode = [...button.childNodes].find((node) => node.nodeType === 3 && node.textContent.trim());
+  if (!textNode) return;
+  const previous = textNode.textContent;
+  textNode.textContent = ' ' + message;
+  window.setTimeout(() => { textNode.textContent = previous; }, 1400);
+}
+
+function saveHighlights() {
+  try { localStorage.setItem('bv-highlights', JSON.stringify(STATE.highlights)); } catch (err) { /* ignore */ }
+}
+
+function toggleHighlightSelected() {
+  const records = selectedRecords();
+  if (!records.length) return;
+  const clear = records.every((item) => STATE.highlights[item.key]);
+  records.forEach((item) => {
+    if (clear) delete STATE.highlights[item.key];
+    else STATE.highlights[item.key] = true;
+    const el = document.querySelector('#verses-content .verse[data-verse="' + item.verseNumber + '"]');
+    if (el) el.classList.toggle('highlighted', !clear);
+  });
+  saveHighlights();
+  flashAction(DOM.actionHighlight, clear ? 'Quitado' : 'Guardado');
+}
+
+function shareSelected() {
+  const records = selectedRecords();
+  if (!records.length) return;
+  const text = selectedPlainText(records);
+  const title = records.length === 1 ? records[0].reference : 'Biblia Viviente';
+  if (navigator.share) {
+    navigator.share({ title: title, text: text }).then(() => {
+      flashAction(DOM.actionShare, 'Listo');
+    }).catch((err) => {
+      if (err && err.name === 'AbortError') return;
+      copyText(text).then((ok) => { if (ok) flashAction(DOM.actionShare, 'Copiado'); });
+    });
+    return;
+  }
+  copyText(text).then((ok) => { if (ok) flashAction(DOM.actionShare, 'Copiado'); });
+}
+
 function initEvents() {
   bindChapterAudioEvents();
   if (DOM.selectVersion) DOM.selectVersion.addEventListener('change', (e) => {
@@ -974,13 +1377,56 @@ function initEvents() {
   if (btnAudio) btnAudio.addEventListener('click', () => toggleChapterAudio());
   const actionListen = document.getElementById('action-listen');
   if (actionListen) actionListen.addEventListener('click', () => speakSelectedVerses());
+  if (DOM.actionCopy) DOM.actionCopy.addEventListener('click', () => {
+    const records = selectedRecords();
+    if (!records.length) return;
+    copyText(selectedPlainText(records)).then((ok) => { if (ok) flashAction(DOM.actionCopy, 'Copiado'); });
+  });
+  if (DOM.actionHighlight) DOM.actionHighlight.addEventListener('click', () => toggleHighlightSelected());
+  if (DOM.actionShare) DOM.actionShare.addEventListener('click', () => shareSelected());
 
   if (DOM.btnBookmarks && DOM.modalBookmarks) {
     DOM.btnBookmarks.addEventListener('click', () => { renderBookmarksModal(); DOM.modalBookmarks.classList.remove('hidden'); });
   }
   if (DOM.closeBookmarks && DOM.modalBookmarks) DOM.closeBookmarks.addEventListener('click', () => DOM.modalBookmarks.classList.add('hidden'));
-  if (DOM.btnSearchGlobal && DOM.modalSearch) DOM.btnSearchGlobal.addEventListener('click', () => DOM.modalSearch.classList.remove('hidden'));
+  if (DOM.btnSearchGlobal && DOM.modalSearch) DOM.btnSearchGlobal.addEventListener('click', () => {
+    DOM.modalSearch.classList.remove('hidden');
+    if (DOM.searchInput) DOM.searchInput.focus();
+  });
   if (DOM.closeSearch && DOM.modalSearch) DOM.closeSearch.addEventListener('click', () => DOM.modalSearch.classList.add('hidden'));
+  if (DOM.searchInput) {
+    DOM.searchInput.addEventListener('input', () => scheduleSearch());
+    DOM.searchInput.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter') return;
+      const first = DOM.searchResults && DOM.searchResults.querySelector('[data-ref]');
+      if (!first) return;
+      event.preventDefault();
+      first.click();
+    });
+  }
+  document.querySelectorAll('.search-filter-btn').forEach((button) => {
+    button.addEventListener('click', () => {
+      searchScope = button.dataset.filter || 'all';
+      document.querySelectorAll('.search-filter-btn').forEach((item) => {
+        const on = item === button;
+        item.classList.toggle('bg-indigo-600', on);
+        item.classList.toggle('text-white', on);
+        item.classList.toggle('bg-slate-200', !on);
+        item.classList.toggle('dark:bg-white/5', !on);
+        item.classList.toggle('text-slate-600', !on);
+        item.classList.toggle('dark:text-slate-300', !on);
+      });
+      runSearch();
+    });
+  });
+  if (DOM.searchResults) {
+    DOM.searchResults.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-ref]');
+      if (!button) return;
+      const parts = button.dataset.ref.split('-').map((n) => parseInt(n, 10));
+      openReference(parts[0], parts[1], parts[2] || null);
+    });
+  }
 
   window.addEventListener('scroll', () => {
     if (!DOM.readingProgress) return;
