@@ -8,31 +8,11 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Biblia Viviente" />
-  <link rel="apple-touch-icon" href="assets/icon.png" />
-  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234f46e5'/%3E%3Cpath fill='%23fff' d='M8 7h7.2c2.7 0 4.4 1.6 4.4 3.8 0 1.6-.9 2.8-2.2 3.3 1.7.5 2.7 1.9 2.7 3.7 0 2.5-2 4.2-5 4.2H8V7zm2.4 2.3v4.1h3.7c1.4 0 2.2-.7 2.2-1.9s-.8-2.2-2.3-2.2h-3.6zm0 6.3v5.1h4.1c1.6 0 2.5-.8 2.5-2.2s-1-2.9-2.6-2.9h-4z'/%3E%3C/svg%3E" />
   <meta property="og:title" content="Biblia Viviente" />
   <meta property="og:description" content="Visor bíblico multiversión con audio por versículo." />
   <meta property="og:type" content="website" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Inter', 'sans-serif'], serif: ['Source Serif 4', 'serif'] },
-          colors: {
-            brand: {
-              50: '#eef2ff', 100: '#e0e7ff', 400: '#818cf8', 500: '#6366f1', 600: '#4f46e5', 700: '#4338ca', 900: '#1e1b4b', 950: '#0b0f19'
-            }
-          }
-        }
-      }
-    };
-  </script>
+  <link rel="stylesheet" href="css/tailwind.css" />
   <link rel="stylesheet" href="css/styles.css" />
   <link rel="alternate" type="application/rss+xml" title="Podcast · Dr. Armando Alducin F." href="feed.xml" />
 </head>
@@ -49,7 +29,7 @@
     <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
       <div class="flex items-center gap-3">
         <button id="btn-back" class="hidden w-10 h-10 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-white/10 transition-colors" aria-label="Volver">
-          <i class="fa-solid fa-arrow-left"></i>
+          <svg class="icon" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.2 288 416 288c17.7 0 32-14.3 32-32s-14.3-32-32-32l-306.7 0L214.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"></path></svg>
         </button>
         <div class="flex flex-col">
           <span id="header-title" class="text-base sm:text-lg font-black tracking-tight text-slate-900 dark:text-white">Biblia Viviente</span>
@@ -68,7 +48,7 @@
       </div>
       <div class="flex items-center gap-1.5 sm:gap-2 header-actions">
         <button id="btn-search-global" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-600 dark:text-slate-300" aria-label="Buscar" title="Buscar versículos">
-          <i class="fa-solid fa-magnifying-glass text-sm"></i>
+          <svg class="icon text-sm" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"></path></svg>
         </button>
         <div class="relative">
           <button id="btn-font-settings" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-600 dark:text-slate-300 font-bold text-xs" aria-label="Ajustes de texto" title="Tamaño de fuente">Aa</button>
@@ -91,11 +71,11 @@
           </div>
         </div>
         <button id="btn-bookmarks" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-600 dark:text-slate-300" aria-label="Marcadores" title="Marcadores">
-          <i class="fa-solid fa-bookmark text-sm"></i>
+          <svg class="icon text-sm" viewBox="0 0 384 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M0 48V487.7C0 501.1 10.9 512 24.3 512c5 0 9.9-1.5 14-4.4L192 400 345.7 507.6c4.1 2.9 9 4.4 14 4.4c13.4 0 24.3-10.9 24.3-24.3V48c0-26.5-21.5-48-48-48H48C21.5 0 0 21.5 0 48z"></path></svg>
         </button>
         <button id="btn-theme" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-600 dark:text-slate-300" aria-label="Tema" title="Cambiar tema">
-          <i class="fa-solid fa-moon text-sm dark:hidden"></i>
-          <i class="fa-solid fa-sun text-sm hidden dark:block"></i>
+          <svg class="icon text-sm dark:hidden" viewBox="0 0 384 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M223.5 32C100 32 0 132.3 0 256S100 480 223.5 480c60.6 0 115.5-24.2 155.8-63.4c5-4.9 6.3-12.5 3.1-18.7s-10.1-9.7-17-8.5c-9.8 1.7-19.8 2.6-30.1 2.6c-96.9 0-175.5-78.8-175.5-176c0-65.8 36-123.1 89.3-153.3c6.1-3.5 9.2-10.5 7.7-17.3s-7.3-11.9-14.3-12.5c-6.3-.5-12.6-.8-19-.8z"></path></svg>
+          <svg class="icon text-sm hidden dark:block" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M361.5 1.2c5 2.1 8.6 6.6 9.6 11.9L391 121l107.9 19.8c5.3 1 9.8 4.6 11.9 9.6s1.5 10.7-1.6 15.2L446.9 256l62.3 90.3c3.1 4.5 3.7 10.2 1.6 15.2s-6.6 8.6-11.9 9.6L391 391 371.1 498.9c-1 5.3-4.6 9.8-9.6 11.9s-10.7 1.5-15.2-1.6L256 446.9l-90.3 62.3c-4.5 3.1-10.2 3.7-15.2 1.6s-8.6-6.6-9.6-11.9L121 391 13.1 371.1c-5.3-1-9.8-4.6-11.9-9.6s-1.5-10.7 1.6-15.2L65.1 256 2.8 165.7c-3.1-4.5-3.7-10.2-1.6-15.2s6.6-8.6 11.9-9.6L121 121 140.9 13.1c1-5.3 4.6-9.8 9.6-11.9s10.7-1.5 15.2 1.6L256 65.1 346.3 2.8c4.5-3.1 10.2-3.7 15.2-1.6zM160 256a96 96 0 1 1 192 0 96 96 0 1 1 -192 0zm224 0a128 128 0 1 0 -256 0 128 128 0 1 0 256 0z"></path></svg>
         </button>
       </div>
     </div>
@@ -111,12 +91,12 @@
             <h2 id="podcast-heading">Dr. Armando Alducin F.</h2>
             <p id="podcast-desc" class="podcast-desc">Enseñanzas publicadas por @BibliaViviente.</p>
             <a id="podcast-rss" class="podcast-rss" href="feed.xml">
-              <i class="fa-solid fa-rss" aria-hidden="true"></i> Suscribirse por RSS
+              <svg class="icon" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M0 64C0 46.3 14.3 32 32 32c229.8 0 416 186.2 416 416c0 17.7-14.3 32-32 32s-32-14.3-32-32C384 253.6 226.4 96 32 96C14.3 96 0 81.7 0 64zM0 416a64 64 0 1 1 128 0A64 64 0 1 1 0 416zM32 160c159.1 0 288 128.9 288 288c0 17.7-14.3 32-32 32s-32-14.3-32-32c0-123.7-100.3-224-224-224c-17.7 0-32-14.3-32-32s14.3-32 32-32z"></path></svg> Suscribirse por RSS
             </a>
           </div>
         </div>
         <div class="search-bar">
-          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <svg class="icon search-icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"></path></svg>
           <input id="search-podcast" type="search" placeholder="Buscar por título, serie, tema o cita…" aria-label="Buscar episodios" autocomplete="off" />
         </div>
         <div id="podcast-filters" class="podcast-filters" aria-label="Filtrar por serie"></div>
@@ -133,17 +113,17 @@
         <div id="continue-reading-card" class="hidden bg-gradient-to-r from-indigo-900/40 via-indigo-950/60 to-slate-900 border border-indigo-500/30 rounded-2xl p-5 shadow-xl flex items-center justify-between cursor-pointer hover:border-indigo-400 transition-all group">
           <div class="space-y-1">
             <div class="flex items-center gap-2 text-indigo-400 text-xs font-bold uppercase tracking-wider">
-              <i class="fa-solid fa-clock-rotate-left"></i> Continuar leyendo
+              <svg class="icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"></path></svg> Continuar leyendo
             </div>
             <h3 id="continue-title" class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white group-hover:text-indigo-300 transition-colors">Génesis 1</h3>
             <p class="text-xs text-slate-500 dark:text-slate-400">Retoma tu lectura exactamente donde la dejaste</p>
           </div>
           <div class="w-12 h-12 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center text-lg group-hover:scale-110 transition-transform">
-            <i class="fa-solid fa-arrow-right"></i>
+            <svg class="icon" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"></path></svg>
           </div>
         </div>
         <div class="search-bar">
-          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <svg class="icon search-icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"></path></svg>
           <input id="search-books" type="text" placeholder="Filtrar libros por nombre..." aria-label="Filtrar libros" />
         </div>
         <div class="testament-tabs">
@@ -163,14 +143,14 @@
       <div class="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-white/10">
         <h2 id="verses-chapter-title" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white"></h2>
         <button id="btn-audio" class="px-4 py-2 rounded-xl bg-indigo-50 dark:bg-white/5 border border-indigo-200 dark:border-white/10 text-indigo-600 dark:text-indigo-400 font-semibold text-xs flex items-center gap-2 hover:bg-indigo-100 transition-colors" title="Leer en voz alta con el navegador">
-          <i class="fa-solid fa-volume-high"></i>
+          <svg class="icon" viewBox="0 0 640 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M533.6 32.5C598.5 85.2 640 165.8 640 256s-41.5 170.7-106.4 223.5c-10.3 8.4-25.4 6.8-33.8-3.5s-6.8-25.4 3.5-33.8C557.5 398.2 592 331.2 592 256s-34.5-142.2-88.7-186.3c-10.3-8.4-11.8-23.5-3.5-33.8s23.5-11.8 33.8-3.5zM473.1 107c43.2 35.2 70.9 88.9 70.9 149s-27.7 113.8-70.9 149c-10.3 8.4-25.4 6.8-33.8-3.5s-6.8-25.4 3.5-33.8C475.3 341.3 496 301.1 496 256s-20.7-85.3-53.2-111.8c-10.3-8.4-11.8-23.5-3.5-33.8s23.5-11.8 33.8-3.5zm-60.5 74.5C434.1 199.1 448 225.9 448 256s-13.9 56.9-35.4 74.5c-10.3 8.4-25.4 6.8-33.8-3.5s-6.8-25.4 3.5-33.8C393.1 284.4 400 271 400 256s-6.9-28.4-17.7-37.3c-10.3-8.4-11.8-23.5-3.5-33.8s23.5-11.8 33.8-3.5zM301.1 34.8C312.6 40 320 51.4 320 64V448c0 12.6-7.4 24-18.9 29.2s-25 3.1-34.4-5.3L131.8 352H64c-35.3 0-64-28.7-64-64V224c0-35.3 28.7-64 64-64h67.8L266.7 40.1c9.4-8.4 22.9-10.4 34.4-5.3z"></path></svg>
           <span>Voz del sistema</span>
         </button>
       </div>
       <div id="chapter-audio-player" class="chapter-audio-player hidden" hidden>
-        <audio id="chapter-audio" preload="metadata"></audio>
+        <audio id="chapter-audio" preload="none"></audio>
         <button type="button" id="btn-chapter-audio-play" class="chapter-audio-play" aria-label="Reproducir audio del capítulo">
-          <i class="fa-solid fa-play"></i>
+          <svg class="icon" viewBox="0 0 384 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"></path></svg>
         </button>
         <div class="chapter-audio-meta">
           <div class="chapter-audio-label-row">
@@ -192,9 +172,9 @@
       </div>
       <div id="verses-content" class="verses-content"></div>
       <div id="chapter-nav" class="chapter-nav">
-        <button id="btn-prev-chapter" class="btn-nav"><i class="fa-solid fa-chevron-left text-xs"></i> Anterior</button>
-        <button id="btn-chapter-picker" class="btn-nav" style="flex: 0.6;"><i class="fa-solid fa-book-open text-xs"></i> Índice</button>
-        <button id="btn-next-chapter" class="btn-nav">Siguiente <i class="fa-solid fa-chevron-right text-xs"></i></button>
+        <button id="btn-prev-chapter" class="btn-nav"><svg class="icon text-xs" viewBox="0 0 320 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"></path></svg> Anterior</button>
+        <button id="btn-chapter-picker" class="btn-nav" style="flex: 0.6;"><svg class="icon text-xs" viewBox="0 0 576 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M249.6 471.5c10.8 3.8 22.4-4.1 22.4-15.5V78.6c0-4.2-1.6-8.4-5-11C247.4 52 202.4 32 144 32C93.5 32 46.3 45.3 18.1 56.1C6.8 60.5 0 71.7 0 83.8V454.1c0 11.9 12.8 20.2 24.1 16.5C55.6 460.1 105.5 448 144 448c33.9 0 79 14 105.6 23.5zm76.8 0C353 462 398.1 448 432 448c38.5 0 88.4 12.1 119.9 22.6c11.3 3.8 24.1-4.6 24.1-16.5V83.8c0-12.1-6.8-23.3-18.1-27.6C529.7 45.3 482.5 32 432 32c-58.4 0-103.4 20-123 35.6c-3.3 2.6-5 6.8-5 11V456c0 11.4 11.7 19.3 22.4 15.5z"></path></svg> Índice</button>
+        <button id="btn-next-chapter" class="btn-nav">Siguiente <svg class="icon text-xs" viewBox="0 0 320 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M310.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L242.7 256 73.4 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"></path></svg></button>
       </div>
     </section>
 
@@ -204,7 +184,7 @@
     <audio id="podcast-audio" preload="none" controlslist="nodownload"></audio>
     <div class="podcast-now-row">
       <button type="button" id="podcast-now-play" class="chapter-audio-play" aria-label="Reproducir">
-        <i class="fa-solid fa-play"></i>
+        <svg class="icon" viewBox="0 0 384 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"></path></svg>
       </button>
       <div class="podcast-now-meta">
         <div id="podcast-now-title" class="podcast-now-title">Elige un episodio</div>
@@ -220,19 +200,19 @@
 
   <div id="verse-floating-bar" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-900/95 dark:bg-[#0c1222]/95 backdrop-blur-xl border border-white/15 px-5 py-3 rounded-2xl shadow-2xl z-50 flex items-center gap-4 text-white">
     <button id="action-copy" class="flex items-center gap-1.5 text-xs font-semibold hover:text-indigo-400 transition-colors" title="Copiar">
-      <i class="fa-solid fa-copy text-sm"></i> Copiar
+      <svg class="icon text-sm" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M208 0H332.1c12.7 0 24.9 5.1 33.9 14.1l67.9 67.9c9 9 14.1 21.2 14.1 33.9V336c0 26.5-21.5 48-48 48H208c-26.5 0-48-21.5-48-48V48c0-26.5 21.5-48 48-48zM48 128h80v64H64V448H256V416h64v48c0 26.5-21.5 48-48 48H48c-26.5 0-48-21.5-48-48V176c0-26.5 21.5-48 48-48z"></path></svg> Copiar
     </button>
     <span class="w-[1px] h-4 bg-white/20"></span>
     <button id="action-highlight" class="flex items-center gap-1.5 text-xs font-semibold hover:text-amber-400 transition-colors" title="Resaltar">
-      <i class="fa-solid fa-highlighter text-sm"></i> Resaltar
+      <svg class="icon text-sm" viewBox="0 0 576 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M315 315l158.4-215L444.1 70.6 229 229 315 315zm-187 5l0 0V248.3c0-15.3 7.2-29.6 19.5-38.6L420.6 8.4C428 2.9 437 0 446.2 0c11.4 0 22.4 4.5 30.5 12.6l54.8 54.8c8.1 8.1 12.6 19 12.6 30.5c0 9.2-2.9 18.2-8.4 25.6L334.4 396.5c-9 12.3-23.4 19.5-38.6 19.5H224l-25.4 25.4c-12.5 12.5-32.8 12.5-45.3 0l-50.7-50.7c-12.5-12.5-12.5-32.8 0-45.3L128 320zM7 466.3l63-63 70.6 70.6-31 31c-4.5 4.5-10.6 7-17 7H24c-13.3 0-24-10.7-24-24v-4.7c0-6.4 2.5-12.5 7-17z"></path></svg> Resaltar
     </button>
     <span class="w-[1px] h-4 bg-white/20"></span>
     <button id="action-share" class="flex items-center gap-1.5 text-xs font-semibold hover:text-cyan-400 transition-colors" title="Compartir">
-      <i class="fa-solid fa-share-nodes text-sm"></i> Compartir
+      <svg class="icon text-sm" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M352 224c53 0 96-43 96-96s-43-96-96-96s-96 43-96 96c0 4 .2 8 .7 11.9l-94.1 47C145.4 170.2 121.9 160 96 160c-53 0-96 43-96 96s43 96 96 96c25.9 0 49.4-10.2 66.6-26.9l94.1 47c-.5 3.9-.7 7.8-.7 11.9c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-25.9 0-49.4 10.2-66.6 26.9l-94.1-47c.5-3.9 .7-7.8 .7-11.9s-.2-8-.7-11.9l94.1-47C302.6 213.8 326.1 224 352 224z"></path></svg> Compartir
     </button>
     <span class="w-[1px] h-4 bg-white/20"></span>
     <button id="action-listen" class="flex items-center gap-1.5 text-xs font-semibold hover:text-emerald-400 transition-colors" title="Escuchar">
-      <i class="fa-solid fa-volume-high text-sm"></i> Escuchar
+      <svg class="icon text-sm" viewBox="0 0 640 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M533.6 32.5C598.5 85.2 640 165.8 640 256s-41.5 170.7-106.4 223.5c-10.3 8.4-25.4 6.8-33.8-3.5s-6.8-25.4 3.5-33.8C557.5 398.2 592 331.2 592 256s-34.5-142.2-88.7-186.3c-10.3-8.4-11.8-23.5-3.5-33.8s23.5-11.8 33.8-3.5zM473.1 107c43.2 35.2 70.9 88.9 70.9 149s-27.7 113.8-70.9 149c-10.3 8.4-25.4 6.8-33.8-3.5s-6.8-25.4 3.5-33.8C475.3 341.3 496 301.1 496 256s-20.7-85.3-53.2-111.8c-10.3-8.4-11.8-23.5-3.5-33.8s23.5-11.8 33.8-3.5zm-60.5 74.5C434.1 199.1 448 225.9 448 256s-13.9 56.9-35.4 74.5c-10.3 8.4-25.4 6.8-33.8-3.5s-6.8-25.4 3.5-33.8C393.1 284.4 400 271 400 256s-6.9-28.4-17.7-37.3c-10.3-8.4-11.8-23.5-3.5-33.8s23.5-11.8 33.8-3.5zM301.1 34.8C312.6 40 320 51.4 320 64V448c0 12.6-7.4 24-18.9 29.2s-25 3.1-34.4-5.3L131.8 352H64c-35.3 0-64-28.7-64-64V224c0-35.3 28.7-64 64-64h67.8L266.7 40.1c9.4-8.4 22.9-10.4 34.4-5.3z"></path></svg> Escuchar
     </button>
   </div>
 
@@ -240,11 +220,11 @@
     <div class="bg-white dark:bg-[#0c1222] border border-slate-200 dark:border-white/15 w-full max-w-2xl max-h-[85vh] rounded-3xl shadow-2xl flex flex-col overflow-hidden">
       <div class="p-4 sm:p-6 border-b border-slate-200 dark:border-white/10 flex items-center justify-between">
         <div class="flex items-center gap-3 w-full mr-4">
-          <i class="fa-solid fa-magnifying-glass text-slate-400"></i>
+          <svg class="icon text-slate-400" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"></path></svg>
           <input id="search-input" type="text" placeholder="Buscar palabras, frases o versículos..." class="w-full bg-transparent text-slate-900 dark:text-white placeholder-slate-400 font-medium focus:outline-none text-base" />
         </div>
         <button id="close-search" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-white/5 flex items-center justify-center text-slate-500">
-          <i class="fa-solid fa-xmark text-lg"></i>
+          <svg class="icon text-lg" viewBox="0 0 384 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z"></path></svg>
         </button>
       </div>
       <div class="px-6 py-3 bg-slate-50 dark:bg-white/[0.02] border-b border-slate-200 dark:border-white/10 flex gap-2 text-xs font-semibold">
@@ -261,9 +241,9 @@
   <div id="modal-bookmarks" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
     <div class="bg-white dark:bg-[#0c1222] border border-slate-200 dark:border-white/15 w-full max-w-lg max-h-[85vh] rounded-3xl shadow-2xl flex flex-col overflow-hidden">
       <div class="p-4 sm:p-6 border-b border-slate-200 dark:border-white/10 flex items-center justify-between">
-        <h3 class="text-lg font-bold flex items-center gap-2"><i class="fa-solid fa-bookmark text-indigo-500"></i> Versículos Guardados</h3>
+        <h3 class="text-lg font-bold flex items-center gap-2"><svg class="icon text-indigo-500" viewBox="0 0 384 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M0 48V487.7C0 501.1 10.9 512 24.3 512c5 0 9.9-1.5 14-4.4L192 400 345.7 507.6c4.1 2.9 9 4.4 14 4.4c13.4 0 24.3-10.9 24.3-24.3V48c0-26.5-21.5-48-48-48H48C21.5 0 0 21.5 0 48z"></path></svg> Versículos Guardados</h3>
         <button id="close-bookmarks" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-white/5 flex items-center justify-center text-slate-500">
-          <i class="fa-solid fa-xmark text-lg"></i>
+          <svg class="icon text-lg" viewBox="0 0 384 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z"></path></svg>
         </button>
       </div>
       <div id="bookmarks-list" class="flex-grow overflow-y-auto p-6 space-y-3">
@@ -276,11 +256,20 @@
     <p>Biblia Viviente • <span id="footer-version">Reina-Valera 1909</span> • <a id="footer-podcast" href="#podcast">Podcast</a></p>
   </footer>
 
-  <script src="js/app.js"></script>
-  <script src="js/podcast.js"></script>
+  <script src="js/rvr-catalog.js" defer></script>
+  <script src="js/podcast-catalog.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/podcast.js" defer></script>
   <script>
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('sw.js').catch(function () {});
+      window.addEventListener('load', function () {
+        setTimeout(function () {
+          var send = function (worker) { if (worker) worker.postMessage({ type: 'warm-shell' }); };
+          if (navigator.serviceWorker.controller) send(navigator.serviceWorker.controller);
+          else navigator.serviceWorker.ready.then(function (reg) { send(reg.active); });
+        }, 15000);
+      });
     }
   </script>
 </body>

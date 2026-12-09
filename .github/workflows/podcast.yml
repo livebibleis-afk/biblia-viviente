@@ -104,7 +104,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- data/podcast/episodes.csv data/podcast/episodes.json data/podcast/state.json feed.xml
+          python tools/build_podcast_catalog.py
+          git add -- data/podcast/episodes.csv data/podcast/episodes.json data/podcast/state.json feed.xml js/podcast-catalog.js
           if git diff --cached --quiet; then
             echo "No hay metadatos nuevos."
           else

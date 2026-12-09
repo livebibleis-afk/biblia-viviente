@@ -40,19 +40,24 @@ Versión: **Reina-Valera 1909** (dominio público)
 biblia-viviente/
 ├── index.html          # Aplicación principal
 ├── css/
-│   └── styles.css      # Estilos (tema claro/oscuro + responsive)
+│   ├── tailwind.css    # Utilidades compiladas (no el CDN)
+│   └── styles.css      # Estilos propios (tema claro/oscuro + responsive)
+├── fonts/              # Inter y Source Serif 4, subset latino
 ├── js/
+│   ├── rvr-catalog.js  # Índice de libros (sin versículos)
+│   ├── podcast-catalog.js # Catálogo del podcast, para pintarlo al primer render
 │   ├── app.js          # Lógica de navegación y renderizado
 │   └── podcast.js      # Lista, búsqueda y reproductor del podcast
 ├── data/
-│   ├── rvr1909.json    # Biblia completa (Reina-Valera 1909)
+│   ├── rvr1909.json    # Fuente completa (la página no la descarga)
+│   ├── rvr1909/        # Un JSON por capítulo, se pide al abrirlo
 │   └── podcast/        # Manifiesto, catálogo y carátula (sin MP3)
 ├── feed.xml            # RSS del podcast (iTunes / Spotify / Apple)
 ├── tools/podcast/      # Descarga, ID3 y publicación al GitHub Release
 ├── audio/
 │   ├── nvi/            # Muestras NVI (2 Juan, 3 Juan, Judas)
 │   └── rvr1909/        # MP3 por libro/capítulo (ver audio/README.md)
-├── sw.js               # Caché offline del audio reproducido
+├── sw.js               # Caché del cascarón, del capítulo leído y del audio reproducido
 ├── .nojekyll           # Necesario para GitHub Pages
 └── README.md
 ```
@@ -63,9 +68,9 @@ biblia-viviente/
 
 - **HTML5** semántico
 - **CSS moderno**: variables, `color-mix()`, `dvh`, safe-area insets
-- **JavaScript** ES Modules (sin frameworks)
-- **Datos**: JSON optimizado a partir del XML de [Beblia](https://github.com/Beblia/Holy-Bible-XML-Format)
-- **Tipografías**: Inter + Source Serif 4 (Google Fonts)
+- **JavaScript** sin frameworks. Las clases de utilidad están compiladas en `css/tailwind.css` (`tools/build_css.sh` si cambian)
+- **Datos**: la página carga el índice y, al abrir un capítulo, solo ese capítulo. `data/rvr1909.json` sigue siendo la fuente, a partir del XML de [Beblia](https://github.com/Beblia/Holy-Bible-XML-Format)
+- **Tipografías**: Inter + Source Serif 4, alojadas en `fonts/` (subset latino)
 
 ---
 
@@ -223,7 +228,7 @@ La carátula compartida es `data/podcast/cover.jpg` («@BibliaViviente Dr. AAF»
 | Traducción | Reina-Valera 1909 |
 | Estado legal | Dominio público |
 | Fuente original | [Beblia/Holy-Bible-XML-Format](https://github.com/Beblia/Holy-Bible-XML-Format) |
-| Formato en el proyecto | JSON limpio y compacto |
+| Formato en el proyecto | JSON por capítulo (`data/rvr1909/<libro>/<capítulo>.json`) |
 
 ---
 
