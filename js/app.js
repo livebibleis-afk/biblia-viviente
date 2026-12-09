@@ -5,6 +5,17 @@
  * Audio por versículo: Web Speech API (español)
  */
 
+/* Icons: Font Awesome Free 6.5.1 (Fonticons, Inc.), CC BY 4.0. https://fontawesome.com/license/free */
+const BV_ICONS={"arrow-left":["0 0 448 512","M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.2 288 416 288c17.7 0 32-14.3 32-32s-14.3-32-32-32l-306.7 0L214.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"],"arrow-right":["0 0 448 512","M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"],"book-open":["0 0 576 512","M249.6 471.5c10.8 3.8 22.4-4.1 22.4-15.5V78.6c0-4.2-1.6-8.4-5-11C247.4 52 202.4 32 144 32C93.5 32 46.3 45.3 18.1 56.1C6.8 60.5 0 71.7 0 83.8V454.1c0 11.9 12.8 20.2 24.1 16.5C55.6 460.1 105.5 448 144 448c33.9 0 79 14 105.6 23.5zm76.8 0C353 462 398.1 448 432 448c38.5 0 88.4 12.1 119.9 22.6c11.3 3.8 24.1-4.6 24.1-16.5V83.8c0-12.1-6.8-23.3-18.1-27.6C529.7 45.3 482.5 32 432 32c-58.4 0-103.4 20-123 35.6c-3.3 2.6-5 6.8-5 11V456c0 11.4 11.7 19.3 22.4 15.5z"],"bookmark":["0 0 384 512","M0 48V487.7C0 501.1 10.9 512 24.3 512c5 0 9.9-1.5 14-4.4L192 400 345.7 507.6c4.1 2.9 9 4.4 14 4.4c13.4 0 24.3-10.9 24.3-24.3V48c0-26.5-21.5-48-48-48H48C21.5 0 0 21.5 0 48z"],"chevron-left":["0 0 320 512","M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"],"chevron-right":["0 0 320 512","M310.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L242.7 256 73.4 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"],"clock":["0 0 512 512","M256 0a256 256 0 1 1 0 512A256 256 0 1 1 256 0zM232 120V256c0 8 4 15.5 10.7 20l96 64c11 7.4 25.9 4.4 33.3-6.7s4.4-25.9-6.7-33.3L280 243.2V120c0-13.3-10.7-24-24-24s-24 10.7-24 24z"],"clock-rotate-left":["0 0 512 512","M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"],"copy":["0 0 448 512","M208 0H332.1c12.7 0 24.9 5.1 33.9 14.1l67.9 67.9c9 9 14.1 21.2 14.1 33.9V336c0 26.5-21.5 48-48 48H208c-26.5 0-48-21.5-48-48V48c0-26.5 21.5-48 48-48zM48 128h80v64H64V448H256V416h64v48c0 26.5-21.5 48-48 48H48c-26.5 0-48-21.5-48-48V176c0-26.5 21.5-48 48-48z"],"highlighter":["0 0 576 512","M315 315l158.4-215L444.1 70.6 229 229 315 315zm-187 5l0 0V248.3c0-15.3 7.2-29.6 19.5-38.6L420.6 8.4C428 2.9 437 0 446.2 0c11.4 0 22.4 4.5 30.5 12.6l54.8 54.8c8.1 8.1 12.6 19 12.6 30.5c0 9.2-2.9 18.2-8.4 25.6L334.4 396.5c-9 12.3-23.4 19.5-38.6 19.5H224l-25.4 25.4c-12.5 12.5-32.8 12.5-45.3 0l-50.7-50.7c-12.5-12.5-12.5-32.8 0-45.3L128 320zM7 466.3l63-63 70.6 70.6-31 31c-4.5 4.5-10.6 7-17 7H24c-13.3 0-24-10.7-24-24v-4.7c0-6.4 2.5-12.5 7-17z"],"magnifying-glass":["0 0 512 512","M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"],"moon":["0 0 384 512","M223.5 32C100 32 0 132.3 0 256S100 480 223.5 480c60.6 0 115.5-24.2 155.8-63.4c5-4.9 6.3-12.5 3.1-18.7s-10.1-9.7-17-8.5c-9.8 1.7-19.8 2.6-30.1 2.6c-96.9 0-175.5-78.8-175.5-176c0-65.8 36-123.1 89.3-153.3c6.1-3.5 9.2-10.5 7.7-17.3s-7.3-11.9-14.3-12.5c-6.3-.5-12.6-.8-19-.8z"],"pause":["0 0 320 512","M48 64C21.5 64 0 85.5 0 112V400c0 26.5 21.5 48 48 48H80c26.5 0 48-21.5 48-48V112c0-26.5-21.5-48-48-48H48zm192 0c-26.5 0-48 21.5-48 48V400c0 26.5 21.5 48 48 48h32c26.5 0 48-21.5 48-48V112c0-26.5-21.5-48-48-48H240z"],"play":["0 0 384 512","M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"],"rss":["0 0 448 512","M0 64C0 46.3 14.3 32 32 32c229.8 0 416 186.2 416 416c0 17.7-14.3 32-32 32s-32-14.3-32-32C384 253.6 226.4 96 32 96C14.3 96 0 81.7 0 64zM0 416a64 64 0 1 1 128 0A64 64 0 1 1 0 416zM32 160c159.1 0 288 128.9 288 288c0 17.7-14.3 32-32 32s-32-14.3-32-32c0-123.7-100.3-224-224-224c-17.7 0-32-14.3-32-32s14.3-32 32-32z"],"share-nodes":["0 0 448 512","M352 224c53 0 96-43 96-96s-43-96-96-96s-96 43-96 96c0 4 .2 8 .7 11.9l-94.1 47C145.4 170.2 121.9 160 96 160c-53 0-96 43-96 96s43 96 96 96c25.9 0 49.4-10.2 66.6-26.9l94.1 47c-.5 3.9-.7 7.8-.7 11.9c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-25.9 0-49.4 10.2-66.6 26.9l-94.1-47c.5-3.9 .7-7.8 .7-11.9s-.2-8-.7-11.9l94.1-47C302.6 213.8 326.1 224 352 224z"],"stop":["0 0 384 512","M0 128C0 92.7 28.7 64 64 64H320c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V128z"],"sun":["0 0 512 512","M361.5 1.2c5 2.1 8.6 6.6 9.6 11.9L391 121l107.9 19.8c5.3 1 9.8 4.6 11.9 9.6s1.5 10.7-1.6 15.2L446.9 256l62.3 90.3c3.1 4.5 3.7 10.2 1.6 15.2s-6.6 8.6-11.9 9.6L391 391 371.1 498.9c-1 5.3-4.6 9.8-9.6 11.9s-10.7 1.5-15.2-1.6L256 446.9l-90.3 62.3c-4.5 3.1-10.2 3.7-15.2 1.6s-8.6-6.6-9.6-11.9L121 391 13.1 371.1c-5.3-1-9.8-4.6-11.9-9.6s-1.5-10.7 1.6-15.2L65.1 256 2.8 165.7c-3.1-4.5-3.7-10.2-1.6-15.2s6.6-8.6 11.9-9.6L121 121 140.9 13.1c1-5.3 4.6-9.8 9.6-11.9s10.7-1.5 15.2 1.6L256 65.1 346.3 2.8c4.5-3.1 10.2-3.7 15.2-1.6zM160 256a96 96 0 1 1 192 0 96 96 0 1 1 -192 0zm224 0a128 128 0 1 0 -256 0 128 128 0 1 0 256 0z"],"volume-high":["0 0 640 512","M533.6 32.5C598.5 85.2 640 165.8 640 256s-41.5 170.7-106.4 223.5c-10.3 8.4-25.4 6.8-33.8-3.5s-6.8-25.4 3.5-33.8C557.5 398.2 592 331.2 592 256s-34.5-142.2-88.7-186.3c-10.3-8.4-11.8-23.5-3.5-33.8s23.5-11.8 33.8-3.5zM473.1 107c43.2 35.2 70.9 88.9 70.9 149s-27.7 113.8-70.9 149c-10.3 8.4-25.4 6.8-33.8-3.5s-6.8-25.4 3.5-33.8C475.3 341.3 496 301.1 496 256s-20.7-85.3-53.2-111.8c-10.3-8.4-11.8-23.5-3.5-33.8s23.5-11.8 33.8-3.5zm-60.5 74.5C434.1 199.1 448 225.9 448 256s-13.9 56.9-35.4 74.5c-10.3 8.4-25.4 6.8-33.8-3.5s-6.8-25.4 3.5-33.8C393.1 284.4 400 271 400 256s-6.9-28.4-17.7-37.3c-10.3-8.4-11.8-23.5-3.5-33.8s23.5-11.8 33.8-3.5zM301.1 34.8C312.6 40 320 51.4 320 64V448c0 12.6-7.4 24-18.9 29.2s-25 3.1-34.4-5.3L131.8 352H64c-35.3 0-64-28.7-64-64V224c0-35.3 28.7-64 64-64h67.8L266.7 40.1c9.4-8.4 22.9-10.4 34.4-5.3z"],"xmark":["0 0 384 512","M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z"]};
+function bvIcon(name, className) {
+  const spec = BV_ICONS[name];
+  if (!spec) return '';
+  const cls = className ? 'icon ' + className : 'icon';
+  return '<svg class="' + cls + '" viewBox="' + spec[0] + '" aria-hidden="true" focusable="false"><path fill="currentColor" d="' + spec[1] + '"></path></svg>';
+}
+window.bvIcon = bvIcon;
+
+
 const BOOK_NAMES_ES = [
   "Génesis", "Éxodo", "Levítico", "Números", "Deuteronomio", "Josué", "Jueces", "Rut", "1 Samuel", "2 Samuel",
   "1 Reyes", "2 Reyes", "1 Crónicas", "2 Crónicas", "Esdras", "Nehemías", "Ester", "Job", "Salmos", "Proverbios",
@@ -63,10 +74,10 @@ function updateAudioButtonUI(isPlaying) {
   const btn = document.getElementById('btn-audio');
   if (!btn) return;
   if (isPlaying) {
-    btn.innerHTML = '<i class="fa-solid fa-stop"></i><span>Detener</span>';
+    btn.innerHTML = bvIcon('stop') + '<span>Detener</span>';
     btn.classList.add('is-playing');
   } else {
-    btn.innerHTML = '<i class="fa-solid fa-volume-high"></i><span>Escuchar</span>';
+    btn.innerHTML = bvIcon('volume-high') + '<span>Escuchar</span>';
     btn.classList.remove('is-playing');
   }
 }
@@ -222,7 +233,9 @@ const CHAPTER_AUDIO = {
   cues: [],
   token: 0,
   seeking: false,
-  eventsBound: false
+  eventsBound: false,
+  pendingSrc: '',
+  pendingCues: ''
 };
 
 function padBook(n) { return String(n).padStart(2, '0'); }
@@ -267,7 +280,7 @@ function hideChapterAudioPlayer() {
 function updateChapterAudioPlayUI(isPlaying) {
   const btn = document.getElementById('btn-chapter-audio-play');
   if (!btn) return;
-  btn.innerHTML = isPlaying ? '<i class="fa-solid fa-pause"></i>' : '<i class="fa-solid fa-play"></i>';
+  btn.innerHTML = bvIcon(isPlaying ? 'pause' : 'play');
   btn.setAttribute('aria-label', isPlaying ? 'Pausar audio del capítulo' : 'Reproducir audio del capítulo');
 }
 
@@ -327,6 +340,16 @@ function showChapterAudioPlayer() {
   player.classList.remove('hidden');
 }
 
+function chapterAudioSrcMatches(audio, rel) {
+  const attr = audio.getAttribute('src');
+  if (!attr || !rel) return false;
+  try {
+    return new URL(attr, location.href).href === new URL(rel, location.href).href;
+  } catch (err) {
+    return false;
+  }
+}
+
 async function syncChapterAudio(book, chapter) {
   const audio = document.getElementById('chapter-audio');
   if (!audio || !book || !chapter) {
@@ -334,41 +357,18 @@ async function syncChapterAudio(book, chapter) {
     return;
   }
   const token = ++CHAPTER_AUDIO.token;
+  CHAPTER_AUDIO.pendingSrc = '';
+  CHAPTER_AUDIO.pendingCues = '';
   hideChapterAudioPlayer();
   const version = currentAudioVersion();
   const paths = chapterAudioPaths(version, book.number, chapter.number);
   const available = await checkAudioAvailable(paths.mp3);
   if (token !== CHAPTER_AUDIO.token) return;
-
-  const attachAndShow = () => {
-    if (token !== CHAPTER_AUDIO.token) return;
-    audio.src = paths.mp3;
-    showChapterAudioPlayer();
-    loadCueSheet(paths.cues, token);
-  };
-
-  if (available === true) {
-    attachAndShow();
-    return;
-  }
+  // HEAD only tells us the file exists. The bytes wait until play.
   if (available === false) return;
-
-  const onReady = () => {
-    audio.removeEventListener('loadedmetadata', onReady);
-    audio.removeEventListener('error', onErr);
-    if (token !== CHAPTER_AUDIO.token) return;
-    showChapterAudioPlayer();
-    loadCueSheet(paths.cues, token);
-  };
-  const onErr = () => {
-    audio.removeEventListener('loadedmetadata', onReady);
-    audio.removeEventListener('error', onErr);
-    if (token !== CHAPTER_AUDIO.token) return;
-    hideChapterAudioPlayer();
-  };
-  audio.addEventListener('loadedmetadata', onReady);
-  audio.addEventListener('error', onErr);
-  audio.src = paths.mp3;
+  CHAPTER_AUDIO.pendingSrc = paths.mp3;
+  CHAPTER_AUDIO.pendingCues = paths.cues;
+  showChapterAudioPlayer();
 }
 
 function bindChapterAudioEvents() {
@@ -404,14 +404,27 @@ function bindChapterAudioEvents() {
     syncVerseHighlight(audio.currentTime);
   });
   audio.addEventListener('loadedmetadata', refreshTimes);
+  audio.addEventListener('error', () => {
+    if (!audio.getAttribute('src')) return;
+    if (!CHAPTER_AUDIO.pendingSrc || !chapterAudioSrcMatches(audio, CHAPTER_AUDIO.pendingSrc)) return;
+    CHAPTER_AUDIO.pendingSrc = '';
+    hideChapterAudioPlayer();
+  });
 
   if (playBtn) {
     playBtn.addEventListener('click', () => {
-      if (!audio.src) return;
+      const pending = CHAPTER_AUDIO.pendingSrc;
+      if (!pending && !audio.getAttribute('src')) return;
       if (audio.paused) {
         stopAudio();
         if (window.BibliaPodcast && window.BibliaPodcast.pause) window.BibliaPodcast.pause();
-        audio.play().catch(() => updateChapterAudioPlayUI(false));
+        if (pending && !chapterAudioSrcMatches(audio, pending)) {
+          audio.preload = 'none';
+          audio.src = pending;
+          if (CHAPTER_AUDIO.pendingCues) loadCueSheet(CHAPTER_AUDIO.pendingCues, CHAPTER_AUDIO.token);
+        }
+        const played = audio.play();
+        if (played && typeof played.catch === 'function') played.catch(() => updateChapterAudioPlayUI(false));
       } else {
         audio.pause();
       }
@@ -542,26 +555,102 @@ function parseBebliaXML(xmlText, translationName) {
   return { translation: translationName, abbreviation: translationName.toUpperCase(), books };
 }
 
+function bibleHasVerses(bible) {
+  const chapter = bible && bible.books && bible.books[0] && bible.books[0].chapters && bible.books[0].chapters[0];
+  return !!(chapter && chapter.verses && chapter.verses.length);
+}
+
+function applyRvrCatalog(catalog) {
+  STATE.bible = {
+    translation: catalog.translation || 'Reina-Valera 1909',
+    abbreviation: catalog.abbreviation || 'RVR1909',
+    books: (catalog.books || []).map((book) => ({
+      number: book.number,
+      name: book.name,
+      chapters: Array.from({ length: book.chapters || 0 }, (_, index) => ({ number: index + 1 }))
+    }))
+  };
+  STATE.bible.books.forEach((book) => {
+    if (book.number >= 1 && book.number <= 66) book.name = BOOK_NAMES_ES[book.number - 1];
+  });
+}
+
+function chapterTextUrl(bookNumber, chapterNumber) {
+  return 'data/rvr1909/' + bookNumber + '/' + chapterNumber + '.json';
+}
+
+async function ensureChapterLoaded(book, chapterNumber) {
+  if (!book) return null;
+  let chapter = (book.chapters || []).find((item) => item.number === chapterNumber);
+  if (chapter && chapter.verses && chapter.verses.length) return chapter;
+  if (STATE.currentVersion !== 'rvr1909') return chapter || null;
+  const cacheKey = 'rvr1909:' + book.number + ':' + chapterNumber;
+  let verses = null;
+  try { verses = await getCachedVersion(cacheKey); } catch (err) { verses = null; }
+  if (!verses && STATE.legacyBible) {
+    const legacyBook = STATE.legacyBible.books.find((item) => item.number === book.number);
+    const legacyChapter = legacyBook && legacyBook.chapters.find((item) => item.number === chapterNumber);
+    if (legacyChapter && legacyChapter.verses && legacyChapter.verses.length) verses = legacyChapter.verses;
+  }
+  if (!verses) {
+    const res = await fetch(chapterTextUrl(book.number, chapterNumber));
+    if (!res.ok) throw new Error('No se pudo cargar el capítulo (' + res.status + ')');
+    const data = await res.json();
+    verses = data.verses || data;
+    if (!Array.isArray(verses) || !verses.length) throw new Error('Capítulo vacío');
+    cacheVersion(cacheKey, verses);
+  }
+  if (!chapter) {
+    chapter = { number: chapterNumber, verses };
+    book.chapters = book.chapters || [];
+    book.chapters.push(chapter);
+  } else {
+    chapter.verses = verses;
+  }
+  return chapter;
+}
+
+let openChapterToken = 0;
+
 async function loadVersion(versionKey) {
   if (DOM.loading) { DOM.loading.classList.remove('hidden'); DOM.loading.hidden = false; DOM.loading.style.display = ''; }
   try {
+    if (versionKey === 'rvr1909' && STATE.legacyBible && bibleHasVerses(STATE.legacyBible)) {
+      STATE.bible = STATE.legacyBible;
+      STATE.currentVersion = versionKey;
+      return;
+    }
+    if (versionKey === 'rvr1909' && window.RVR_CATALOG && window.RVR_CATALOG.books) {
+      applyRvrCatalog(window.RVR_CATALOG);
+      STATE.currentVersion = versionKey;
+      getCachedVersion('rvr1909').then((legacy) => {
+        if (!bibleHasVerses(legacy)) return;
+        STATE.legacyBible = legacy;
+        if (STATE.currentVersion !== 'rvr1909' || STATE.view !== 'books') return;
+        STATE.bible = legacy;
+        updateUI();
+      }).catch(() => {});
+      return;
+    }
     const cached = await getCachedVersion(versionKey);
-    if (cached) { STATE.bible = cached; STATE.currentVersion = versionKey; return; }
+    if (cached && (versionKey !== 'rvr1909' || bibleHasVerses(cached))) {
+      STATE.bible = cached;
+      STATE.currentVersion = versionKey;
+      if (versionKey === 'rvr1909') STATE.legacyBible = cached;
+      return;
+    }
     if (versionKey === 'rvr1909') {
-      const res = await fetch('data/rvr1909.json');
-      if (!res.ok) throw new Error('No se pudo cargar data/rvr1909.json (' + res.status + ')');
-      let json = await res.json();
-      STATE.bible = Array.isArray(json)
-        ? { translation: 'Reina-Valera 1909', abbreviation: 'RVR1909', books: json }
-        : (json.books ? json : { ...json, books: [] });
+      const res = await fetch('data/rvr1909/index.json');
+      if (!res.ok) throw new Error('No se pudo cargar el índice de la Biblia (' + res.status + ')');
+      applyRvrCatalog(await res.json());
     } else {
       const url = `https://raw.githubusercontent.com/Beblia/Holy-Bible-XML-Format/master/${versionKey}.xml`;
       const res = await fetch(url);
       if (!res.ok) throw new Error(`Fallo de red al pedir ${versionKey}`);
       STATE.bible = parseBebliaXML(await res.text(), versionKey);
+      STATE.bible.books.forEach(b => { if (b.number >= 1 && b.number <= 66) b.name = BOOK_NAMES_ES[b.number - 1]; });
+      await cacheVersion(versionKey, STATE.bible);
     }
-    STATE.bible.books.forEach(b => { if (b.number >= 1 && b.number <= 66) b.name = BOOK_NAMES_ES[b.number - 1]; });
-    await cacheVersion(versionKey, STATE.bible);
     STATE.currentVersion = versionKey;
   } catch (err) {
     console.error('Error cargando versión:', err);
@@ -626,7 +715,7 @@ function renderVerses(book, chapter) {
           <sup class="verse-number">${v.number}</sup>
           <span class="verse-text">${escapeHtml(v.text)}</span>
           <button type="button" class="verse-audio-btn" data-verse-audio="${v.number}" title="Escuchar versículo" aria-label="Escuchar versículo ${v.number}">
-            <i class="fa-solid fa-volume-high"></i>
+            ${bvIcon('volume-high')}
           </button>
         </p>`;
     }).join('');
@@ -702,12 +791,40 @@ function openBook(bookNum) {
   showView('chapters');
 }
 
-function openChapter(chapNum) {
-  const chapter = STATE.currentBook.chapters.find(c => c.number === chapNum);
-  if (!chapter) return;
-  STATE.currentChapter = chapter;
-  renderVerses(STATE.currentBook, chapter);
-  showView('verses');
+async function openChapter(chapNum) {
+  if (!STATE.currentBook) return;
+  const book = STATE.currentBook;
+  const token = ++openChapterToken;
+  const known = (book.chapters || []).find((item) => item.number === chapNum);
+  if (known && known.verses && known.verses.length) {
+    STATE.currentChapter = known;
+    renderVerses(book, known);
+    showView('verses');
+    return;
+  }
+  const slowTimer = setTimeout(() => {
+    if (token !== openChapterToken) return;
+    STATE.currentChapter = known || { number: chapNum, verses: [] };
+    if (DOM.versesChapterTitle) DOM.versesChapterTitle.textContent = book.name + ' ' + chapNum;
+    if (DOM.versesContainer) DOM.versesContainer.innerHTML = '<p class="empty-state">Cargando capítulo…</p>';
+    showView('verses');
+  }, 180);
+  try {
+    const chapter = await ensureChapterLoaded(book, chapNum);
+    clearTimeout(slowTimer);
+    if (token !== openChapterToken || !chapter || !chapter.verses) return;
+    STATE.currentChapter = chapter;
+    renderVerses(book, chapter);
+    showView('verses');
+  } catch (err) {
+    clearTimeout(slowTimer);
+    if (token !== openChapterToken) return;
+    console.error('openChapter:', err);
+    STATE.currentChapter = known || { number: chapNum, verses: [] };
+    if (DOM.versesChapterTitle) DOM.versesChapterTitle.textContent = book.name + ' ' + chapNum;
+    if (DOM.versesContainer) DOM.versesContainer.innerHTML = '<p class="empty-state">No se pudo cargar este capítulo.</p>';
+    showView('verses');
+  }
 }
 
 function updateUI() {
@@ -724,20 +841,25 @@ function applyTypography() {
   if (DOM.popoverFont) DOM.popoverFont.classList.add('hidden');
 }
 
-function renderBookmarksModal() {
+async function renderBookmarksModal() {
   if (!DOM.bookmarksList) return;
-  if (STATE.highlights && Object.keys(STATE.highlights).length > 0 && STATE.bible) {
-    DOM.bookmarksList.innerHTML = Object.keys(STATE.highlights).map(k => {
-      const [bNum, cNum, vNum] = k.split('-');
-      const book = STATE.bible.books.find(b => b.number == bNum);
-      const chap = book && book.chapters.find(c => c.number == cNum);
-      const verse = chap && chap.verses.find(v => v.number == vNum);
-      if (!verse) return '';
-      return `<div class="p-3 bg-slate-50 dark:bg-white/5 rounded-xl border border-slate-200 dark:border-white/10"><div class="text-xs font-bold text-amber-500 mb-1">${book.name} ${cNum}:${vNum}</div><p class="text-xs text-slate-600 dark:text-slate-300">${escapeHtml(verse.text)}</p></div>`;
-    }).join('');
-  } else {
+  const keys = STATE.highlights ? Object.keys(STATE.highlights) : [];
+  if (!keys.length || !STATE.bible) {
     DOM.bookmarksList.innerHTML = '<div class="text-center text-slate-400 py-12 text-sm">No hay versículos resaltados o marcados.</div>';
+    return;
   }
+  const parts = await Promise.all(keys.map(async (k) => {
+    const [bNum, cNum, vNum] = k.split('-').map((n) => parseInt(n, 10));
+    const book = STATE.bible.books.find(b => b.number === bNum);
+    if (!book) return '';
+    let chap = null;
+    try { chap = await ensureChapterLoaded(book, cNum); } catch (err) { return ''; }
+    const verse = chap && chap.verses && chap.verses.find(v => v.number === vNum);
+    if (!verse) return '';
+    return `<div class="p-3 bg-slate-50 dark:bg-white/5 rounded-xl border border-slate-200 dark:border-white/10"><div class="text-xs font-bold text-amber-500 mb-1">${book.name} ${cNum}:${vNum}</div><p class="text-xs text-slate-600 dark:text-slate-300">${escapeHtml(verse.text)}</p></div>`;
+  }));
+  const html = parts.filter(Boolean).join('');
+  DOM.bookmarksList.innerHTML = html || '<div class="text-center text-slate-400 py-12 text-sm">No hay versículos resaltados o marcados.</div>';
 }
 
 function initEvents() {
@@ -762,7 +884,7 @@ function initEvents() {
   if (DOM.continueReadingCard) DOM.continueReadingCard.addEventListener('click', () => {
     if (!STATE.history || !STATE.bible) return;
     const book = STATE.bible.books.find(b => b.number === STATE.history.bookNumber);
-    if (book) { STATE.currentBook = book; openChapter(STATE.history.chapterNumber); }
+    if (book) { STATE.currentBook = book; renderChapters(book); openChapter(STATE.history.chapterNumber); }
   });
   if (DOM.searchBooks) DOM.searchBooks.addEventListener('input', (e) => {
     STATE.searchQuery = e.target.value.trim();

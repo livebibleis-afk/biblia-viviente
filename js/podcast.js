@@ -111,7 +111,7 @@
   function episodeCard(episode) {
     const playable = Boolean(episode.audio_url);
     const playing = playable && state.currentId === episode.id && !audio.paused;
-    const icon = playable ? (playing ? 'fa-pause' : 'fa-play') : 'fa-clock';
+    const iconName = playable ? (playing ? 'pause' : 'play') : 'clock';
     const duration = episode.duration ? formatTime(episode.duration) : '';
     const meta = [
       episode.series,
@@ -131,7 +131,7 @@
     return `
       <article class="podcast-episode${playing ? ' is-playing' : ''}" data-id="${escapeHtml(episode.id)}">
         <button type="button" class="podcast-play" data-play="${escapeHtml(episode.id)}" ${playable ? '' : 'disabled'} aria-label="${playable ? 'Reproducir' : 'Audio aún no publicado'}: ${escapeHtml(episode.title)}">
-          <i class="fa-solid ${icon}"></i>
+          ${window.bvIcon(iconName)}
         </button>
         <div class="podcast-episode-body">
           <div class="podcast-episode-title-row">
@@ -165,7 +165,10 @@
     const rssEl = document.getElementById('podcast-rss');
     if (titleEl) titleEl.textContent = podcast.author || 'Dr. Armando Alducin F.';
     if (descEl) descEl.textContent = podcast.description || '';
-    if (coverEl && podcast.cover) coverEl.src = podcast.cover;
+    if (coverEl && podcast.cover) {
+      const next = new URL(podcast.cover, location.href).href;
+      if (coverEl.src !== next) coverEl.src = podcast.cover;
+    }
     if (rssEl && podcast.feed) rssEl.href = podcast.feed;
     if (countEl) {
       const total = episodes().length;
@@ -195,13 +198,11 @@
     document.querySelectorAll('.podcast-episode').forEach((card) => {
       const on = playing && card.dataset.id === state.currentId;
       card.classList.toggle('is-playing', on);
-      const icon = card.querySelector('.podcast-play i');
       const button = card.querySelector('.podcast-play');
-      if (!icon || !button || button.disabled) return;
-      icon.className = on ? 'fa-solid fa-pause' : 'fa-solid fa-play';
+      if (!button || button.disabled) return;
+      button.innerHTML = window.bvIcon(on ? 'pause' : 'play');
     });
-    const nowIcon = nowPlay && nowPlay.querySelector('i');
-    if (nowIcon) nowIcon.className = playing ? 'fa-solid fa-pause' : 'fa-solid fa-play';
+    if (nowPlay) nowPlay.innerHTML = window.bvIcon(playing ? 'pause' : 'play');
     if (nowPlay) nowPlay.setAttribute('aria-label', playing ? 'Pausar' : 'Reproducir');
   }
 
@@ -342,17 +343,31 @@
     syncTransport();
   });
 
+  function sameCatalog(next) {
+    if (!state.data || !next) return false;
+    try { return JSON.stringify(state.data) === JSON.stringify(next); } catch (err) { return false; }
+  }
+
+  if (window.PODCAST_CATALOG && window.PODCAST_CATALOG.episodes) {
+    state.data = window.PODCAST_CATALOG;
+    state.loading = false;
+    render();
+  }
+
   fetch('data/podcast/episodes.json', { cache: 'no-cache' })
     .then((response) => {
       if (!response.ok) throw new Error('HTTP ' + response.status);
       return response.json();
     })
     .then((data) => {
+      if (sameCatalog(data)) return;
       state.data = data;
       state.loading = false;
+      state.error = false;
       render();
     })
     .catch(() => {
+      if (state.data) return;
       state.error = true;
       state.loading = false;
       render();
