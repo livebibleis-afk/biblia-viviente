@@ -50,6 +50,10 @@ function isChapterText(url) {
   return /\/data\/rvr1909\/\d+\/\d+\.json$/.test(url.pathname);
 }
 
+function isSearchIndex(url) {
+  return /\/data\/rvr1909\/search\.txt$/.test(url.pathname);
+}
+
 function isShell(url) {
   if (url.origin !== self.location.origin) return false;
   const path = url.pathname;
@@ -107,7 +111,8 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
-  if (isChapterText(url) || isShell(url) || request.mode === 'navigate') {
-    event.respondWith(staleWhileRevalidate(request, isChapterText(url) ? TEXT_CACHE : SHELL_CACHE));
+  if (isChapterText(url) || isSearchIndex(url) || isShell(url) || request.mode === 'navigate') {
+    const cacheName = (isChapterText(url) || isSearchIndex(url)) ? TEXT_CACHE : SHELL_CACHE;
+    event.respondWith(staleWhileRevalidate(request, cacheName));
   }
 });

@@ -29,6 +29,83 @@
   flex-shrink: 0;
 }
 
+/* The version <select> sizes itself to its longest option and used to push
+   the header buttons past the right edge of a phone. */
+header .max-w-4xl {
+  gap: 0.5rem;
+  min-width: 0;
+}
+.header-id {
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+}
+.header-id > .flex {
+  min-width: 0;
+  max-width: 100%;
+}
+#header-title {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.version-row {
+  min-width: 0;
+  max-width: 100%;
+}
+.version-select {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  max-width: 11rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#current-reference-badge {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.header-actions {
+  flex: 0 0 auto;
+}
+.header-actions > button,
+.header-actions > .relative,
+#btn-back {
+  flex-shrink: 0;
+}
+.search-hit {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-elevated);
+  color: var(--text);
+}
+.search-hit-ref {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+.search-hit-text {
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+.search-hit mark {
+  background: rgba(234, 179, 8, 0.35);
+  color: inherit;
+  border-radius: 2px;
+}
+.verse.verse-target {
+  background: var(--accent-soft);
+}
+
 :root {
   --bg: #f8fafc;
   --bg-elevated: #ffffff;
